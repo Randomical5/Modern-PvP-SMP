@@ -1,0 +1,697 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern PvP SMP</title>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<style>
+:root {
+  --purple: #792cff;
+  --blue: #245cff;
+  --bg: #07070c;
+  --panel: #101019;
+  --border: rgba(255,255,255,.09);
+  --muted: #858599;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 15% 5%, #30105255, transparent 42%),
+    radial-gradient(ellipse at 90% 80%, #102e6650, transparent 45%),
+    var(--bg);
+  color: white;
+  font-family: Inter, Arial, sans-serif;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+header {
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  border-bottom: 1px solid var(--border);
+  background: #08080dbb;
+  backdrop-filter: blur(15px);
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: #9a65ff;
+}
+
+.status {
+  color: #9999aa;
+  font-size: 12px;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 95px 24px 65px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  border: 1px solid #864bff55;
+  border-radius: 30px;
+  background: #6225aa20;
+  color: #b996ff;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 8vw, 76px);
+  font-weight: 950;
+  letter-spacing: -3px;
+}
+
+.hero h1 span {
+  background: linear-gradient(100deg, #a66bff, #467dff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: #9292a5;
+  margin-top: 17px;
+  font-size: 15px;
+}
+
+.navigation {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.nav-card {
+  min-height: 210px;
+  padding: 27px;
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background: linear-gradient(145deg, #171321, #101421);
+  color: white;
+  transition: .25s;
+}
+
+.nav-card:hover {
+  transform: translateY(-6px);
+  border-color: #8651ff;
+  box-shadow: 0 12px 45px #5324a52c;
+}
+
+.nav-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #792cff44, #245cff44);
+  color: #b78aff;
+  margin-bottom: 25px;
+}
+
+.nav-card h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.nav-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.arrow {
+  margin-top: 20px;
+  color: #a78bff;
+}
+
+footer {
+  text-align: center;
+  color: #666677;
+  font-size: 12px;
+  padding: 30px;
+  border-top: 1px solid var(--border);
+}
+
+.page {
+  display: none;
+  animation: appear .3s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes appear {
+  from {opacity: 0; transform: translateY(10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.back {
+  border: 1px solid var(--border);
+  color: #aaa;
+  background: #11111b;
+  border-radius: 9px;
+  padding: 10px 15px;
+  margin-bottom: 30px;
+}
+
+.back:hover {
+  color: white;
+  border-color: #8651ff;
+}
+
+.page-title {
+  font-size: 35px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.panel {
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: linear-gradient(140deg, #151321, #101421);
+  margin-bottom: 20px;
+}
+
+.panel h3 {
+  margin-bottom: 12px;
+}
+
+.panel p {
+  color: #9696a8;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.packs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.pack {
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: #11111b;
+}
+
+.pack.premium {
+  background: linear-gradient(145deg, #21152e, #111321);
+  border-color: #8051cc66;
+}
+
+.pack h3 {
+  margin: 15px 0 10px;
+}
+
+.pack p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.label {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #a98aff;
+}
+
+.primary, .secondary {
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 18px;
+  color: white;
+  background: linear-gradient(100deg, #762cff, #285bff);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.secondary {
+  background: #222232;
+  border: 1px solid var(--border);
+}
+
+.primary:hover, .secondary:hover {
+  filter: brightness(1.2);
+}
+
+.primary:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.play-list {
+  display: grid;
+  gap: 15px;
+}
+
+.play-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 23px;
+  border: 1px solid var(--border);
+  background: #11111b;
+  border-radius: 13px;
+}
+
+.play-option p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.merge-area {
+  border: 1px dashed #6550a0;
+  border-radius: 12px;
+  padding: 22px;
+  margin-top: 15px;
+  background: #161323;
+}
+
+.merge-area label {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 13px;
+}
+
+input[type=file] {
+  width: 100%;
+  color: #aaa;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+#mergeStatus {
+  color: #aaa;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.info-item {
+  background: #11111b;
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.info-item i {
+  color: #a77bff;
+  margin-bottom: 15px;
+}
+
+.info-item p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+@media(max-width:700px) {
+  .navigation, .packs, .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  main {
+    padding-top: 55px;
+  }
+
+  header {
+    padding: 0 20px;
+  }
+
+  .play-option {
+    gap: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MODERN <span>PVP SMP</span></div>
+  <div class="status">
+    <i data-lucide="gamepad-2" style="width:14px;vertical-align:middle"></i>
+    OFFICIAL WEBSITE
+  </div>
+</header>
+
+<main>
+
+<!-- HOME PAGE -->
+<section id="home" class="page active">
+
+  <div class="hero">
+    <div class="tag">
+      <i data-lucide="sparkles" width="14"></i>
+      THE MODERN EXPERIENCE
+    </div>
+
+    <h1>MODERN <span>PVP SMP</span></h1>
+
+    <p>Your game. Your world. Your experience.</p>
+  </div>
+
+  <div class="navigation">
+
+    <button class="nav-card" onclick="showPage('textures')">
+      <div class="nav-icon">
+        <i data-lucide="palette" width="25"></i>
+      </div>
+      <h2>Texture Packs</h2>
+      <p>Explore texture packs, get premium content and merge your own pack.</p>
+      <div class="arrow"><i data-lucide="arrow-up-right"></i></div>
+    </button>
+
+    <button class="nav-card" onclick="showPage('play')">
+      <div class="nav-icon">
+        <i data-lucide="swords" width="25"></i>
+      </div>
+      <h2>Play</h2>
+      <p>Choose between Modern PvP V2 and Modern SMP.</p>
+      <div class="arrow"><i data-lucide="arrow-up-right"></i></div>
+    </button>
+
+    <button class="nav-card" onclick="showPage('information')">
+      <div class="nav-icon">
+        <i data-lucide="info" width="25"></i>
+      </div>
+      <h2>Information</h2>
+      <p>Discover Modern PvP SMP and learn more about the project.</p>
+      <div class="arrow"><i data-lucide="arrow-up-right"></i></div>
+    </button>
+
+  </div>
+</section>
+
+
+<!-- TEXTURE PACK PAGE -->
+<section id="textures" class="page">
+
+  <button class="back" onclick="showPage('home')">
+    <i data-lucide="arrow-left" width="14"></i> Back
+  </button>
+
+  <h1 class="page-title">Texture Packs</h1>
+  <p class="subtitle">Customize your Bloxd.io experience.</p>
+
+  <div class="packs">
+
+    <div class="pack">
+      <span class="label">FREE ACCESS</span>
+      <h3>Modern PvP Pack</h3>
+      <p>The public Modern PvP texture pack. Available for everyone.</p>
+      <button class="primary" onclick="downloadFreePack()">
+        <i data-lucide="download" width="15"></i>
+        Download
+      </button>
+    </div>
+
+    <div class="pack premium">
+      <span class="label">PREMIUM ACCESS</span>
+      <h3>Modern PvP Premium</h3>
+      <p>Exclusive premium texture pack with additional customization.</p>
+      <button class="secondary" onclick="alert('Premium pack is coming soon!')">
+        <i data-lucide="lock" width="15"></i>
+        Coming Soon
+      </button>
+    </div>
+
+  </div>
+
+  <div class="panel" style="margin-top:25px">
+    <h3><i data-lucide="combine" width="19" style="vertical-align:middle;color:#a77bff"></i>
+      Texture Pack Merger</h3>
+
+    <p>Combine the free Modern PvP pack with your own texture pack. Your files will replace matching files in the free pack.</p>
+
+    <div class="merge-area">
+      <label>1. Select the public Modern PvP pack (.zip)</label>
+      <input type="file" id="basePack" accept=".zip">
+
+      <label>2. Select your own texture pack (.zip)</label>
+      <input type="file" id="userPack" accept=".zip">
+
+      <button class="primary" id="mergeButton" onclick="mergePacks()">
+        <i data-lucide="combine" width="15"></i>
+        Merge Texture Packs
+      </button>
+
+      <div id="mergeStatus"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- PLAY PAGE -->
+<section id="play" class="page">
+
+  <button class="back" onclick="showPage('home')">
+    <i data-lucide="arrow-left" width="14"></i> Back
+  </button>
+
+  <h1 class="page-title">Choose Your Game</h1>
+  <p class="subtitle">Select the Modern experience you want to play.</p>
+
+  <div class="play-list">
+
+    <div class="play-option">
+      <div>
+        <h3>Modern PvP V2</h3>
+        <p>Play the Modern PvP experience.</p>
+      </div>
+      <button class="primary" onclick="playGame('pvp')">
+        Play <i data-lucide="external-link" width="14"></i>
+      </button>
+    </div>
+
+    <div class="play-option">
+      <div>
+        <h3>Modern SMP</h3>
+        <p>Join the Modern PvP SMP world.</p>
+      </div>
+      <button class="primary" onclick="playGame('smp')">
+        Play <i data-lucide="external-link" width="14"></i>
+      </button>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- INFORMATION PAGE -->
+<section id="information" class="page">
+
+  <button class="back" onclick="showPage('home')">
+    <i data-lucide="arrow-left" width="14"></i> Back
+  </button>
+
+  <h1 class="page-title">About Modern PvP SMP</h1>
+  <p class="subtitle">Everything about the Modern PvP project.</p>
+
+  <div class="panel">
+    <h3>Modern PvP SMP</h3>
+    <p>
+      Welcome to Modern PvP SMP, a custom Bloxd.io project.
+      Explore the world, play, customize your experience and
+      discover the Modern PvP community.
+    </p>
+  </div>
+
+  <div class="info-grid">
+
+    <div class="info-item">
+      <i data-lucide="gamepad-2"></i>
+      <h3>Custom Games</h3>
+      <p>Access Modern PvP V2 and Modern SMP.</p>
+    </div>
+
+    <div class="info-item">
+      <i data-lucide="palette"></i>
+      <h3>Texture Packs</h3>
+      <p>Customize your game with public and premium packs.</p>
+    </div>
+
+    <div class="info-item">
+      <i data-lucide="users"></i>
+      <h3>Community</h3>
+      <p>Be part of the Modern PvP SMP experience.</p>
+    </div>
+
+    <div class="info-item">
+      <i data-lucide="layers"></i>
+      <h3>Customization</h3>
+      <p>Merge your own textures with the public pack.</p>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  MODERN PVP SMP · COMMUNITY PROJECT
+</footer>
+
+<script>
+
+// GAME LINKS
+const GAME_LINKS = {
+  smp: "https://bloxd.io/play/worlds?lobby=modern.pvp-smp",
+
+  // Replace this with your Modern PvP V2 lobby URL.
+  pvp: ""
+};
+
+// FREE TEXTURE PACK DOWNLOAD
+// Replace with the URL of your uploaded ZIP file.
+const FREE_PACK_URL = "";
+
+// NAVIGATION
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(p => {
+    p.classList.remove("active");
+  });
+
+  document.getElementById(page).classList.add("active");
+
+  window.scrollTo({top: 0, behavior: "smooth"});
+  lucide.createIcons();
+}
+
+// GAME BUTTONS
+function playGame(game) {
+  const url = GAME_LINKS[game];
+
+  if (!url) {
+    alert("The Modern PvP V2 game link has not been configured yet.");
+    return;
+  }
+
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+
+// DOWNLOAD FREE PACK
+function downloadFreePack() {
+  if (!FREE_PACK_URL) {
+    alert("The free texture pack download link has not been added yet.");
+    return;
+  }
+
+  window.open(FREE_PACK_URL, "_blank", "noopener,noreferrer");
+}
+
+// MERGE TEXTURE PACKS
+async function mergePacks() {
+  const baseFile = document.getElementById("basePack").files[0];
+  const userFile = document.getElementById("userPack").files[0];
+  const status = document.getElementById("mergeStatus");
+  const button = document.getElementById("mergeButton");
+
+  if (!baseFile || !userFile) {
+    status.textContent = "Please select both ZIP files.";
+    return;
+  }
+
+  button.disabled = true;
+  status.textContent = "Merging texture packs...";
+
+  try {
+    const baseZip = await JSZip.loadAsync(baseFile);
+    const userZip = await JSZip.loadAsync(userFile);
+
+    let count = 0;
+
+    for (const [path, file] of Object.entries(userZip.files)) {
+      if (file.dir) {
+        baseZip.folder(path);
+      } else {
+        const content = await file.async("uint8array");
+        baseZip.file(path, content);
+        count++;
+      }
+    }
+
+    const result = await baseZip.generateAsync({
+      type: "blob",
+      compression: "DEFLATE",
+      compressionOptions: {level: 6}
+    });
+
+    const link = document.createElement("a");
+    const url = URL.createObjectURL(result);
+
+    link.href = url;
+    link.download = "Modern-PvP-Merged-Pack.zip";
+    link.click();
+
+    URL.revokeObjectURL(url);
+
+    status.textContent =
+      "Successfully merged! " + count + " custom files added.";
+
+  } catch (error) {
+    console.error(error);
+    status.textContent =
+      "Could not merge these ZIP files. Please check that both are valid ZIP archives.";
+  } finally {
+    button.disabled = false;
+  }
+}
+
+lucide.createIcons();
+
+</script>
+</body>
+</html>
