@@ -255,35 +255,71 @@ footer {
   line-height: 1.7;
   font-size: 14px;
 }
-
+/* Stack cards vertically: 1, then 2 below, then 3 below 2 */
 .packs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-direction: column;
   gap: 20px;
 }
 
+/* Horizontal card: big icon on the left, text stacked on the right */
 .pack {
-  padding: 25px;
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  background: #11111b;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 28px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 16px;
+  background: linear-gradient(145deg, #0d1d2e, #0e111b);
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .pack.premium {
-  background: linear-gradient(145deg, #21152e, #111321);
-  border-color: #8051cc66;
+  border: 1px solid rgba(217, 70, 239, 0.55);
+  background: linear-gradient(145deg, #2a1238, #121124);
+  box-shadow: 0 12px 36px rgba(168, 85, 247, 0.22);
+}
+
+/* Large side icon */
+.pack > img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  flex-shrink: 0;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.pack.premium > img {
+  background: rgba(217, 70, 239, 0.15);
+  border-color: rgba(217, 70, 239, 0.45);
+}
+
+.pack-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.pack .label {
+  color: #5eead4;
+}
+
+.pack.premium .label {
+  color: #f0abfc;
 }
 
 .pack h3 {
-  margin: 15px 0 10px;
+  margin: 8px 0;
 }
 
 .pack p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.6;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
+
+
 
 .label {
   font-size: 10px;
@@ -465,6 +501,35 @@ input[type=file] {
 
   </div>
 </section>
+  <div class="packs">
+
+    <div class="pack">
+      <img src="background-removed-IMG_2885-standard.png" alt="Modern PvP Pack" style="image-rendering:pixelated;">
+      <div class="pack-content">
+        <span class="label">FREE ACCESS</span>
+        <h3>Modern PvP Pack</h3>
+        <p>The public Modern PvP texture pack. Available for everyone.</p>
+        <button class="primary" onclick="downloadFreePack()">
+          <i data-lucide="download" width="15"></i>
+          Download
+        </button>
+      </div>
+    </div>
+
+    <div class="pack premium">
+      <img src="background-removed-IMG_2886-standard.png" alt="Modern PvP Premium">
+      <div class="pack-content">
+        <span class="label">PREMIUM ACCESS</span>
+        <h3>Modern PvP Premium</h3>
+        <p>Exclusive premium texture pack with additional customization.</p>
+        <button class="secondary" onclick="alert('Premium pack is coming soon!')">
+          <i data-lucide="lock" width="15"></i>
+          Coming Soon
+        </button>
+      </div>
+    </div>
+
+  </div>
 
 
 <!-- TEXTURE PACK PAGE -->
@@ -477,31 +542,6 @@ input[type=file] {
   <h1 class="page-title">Texture Packs</h1>
   <p class="subtitle">Customize your Bloxd.io experience.</p>
 
-   <div class="packs">
-
-    <div class="pack">
-      <img src="background-removed-IMG_2885-standard.png" alt="Modern PvP Pack" width="96" height="48" style="display:block;margin-bottom:12px;image-rendering:pixelated;">
-      <span class="label">FREE ACCESS</span>
-      <h3>Modern PvP Pack</h3>
-      <p>The public Modern PvP texture pack. Available for everyone.</p>
-      <button class="primary" onclick="downloadFreePack()">
-        <i data-lucide="download" width="15"></i>
-        Download
-      </button>
-    </div>
-
-    <div class="pack premium">
-      <img src="background-removed-IMG_2886-standard.png" alt="Modern PvP Premium" width="96" height="48" style="display:block;margin-bottom:12px;">
-      <span class="label">PREMIUM ACCESS</span>
-      <h3>Modern PvP Premium</h3>
-      <p>Exclusive premium texture pack with additional customization.</p>
-      <button class="secondary" onclick="alert('Premium pack is coming soon!')">
-        <i data-lucide="lock" width="15"></i>
-        Coming Soon
-      </button>
-    </div>
-
-  </div>
 
 
   <div class="panel" style="margin-top:25px">
