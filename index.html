@@ -111,21 +111,32 @@ main {
 }
 
 .navigation {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+  max-width: 850px;
+  margin: auto;
 }
 
+
 .nav-card {
-  min-height: 210px;
-  padding: 27px;
+  width: 100%;
+  min-height: 105px;
+  padding: 22px 28px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
   text-align: left;
   border: 1px solid var(--border);
-  border-radius: 17px;
-  background: linear-gradient(145deg, #171321, #101421);
+  border-radius: 14px;
+  background: linear-gradient(100deg, #171321, #101421);
   color: white;
   transition: .25s;
 }
+
+
+
 
 .nav-card:hover {
   transform: translateY(-6px);
@@ -133,16 +144,36 @@ main {
   box-shadow: 0 12px 45px #5324a52c;
 }
 
+  
+.nav-card .arrow {
+  margin: 0 0 0 auto;
+  flex-shrink: 0;
+}
+
+.nav-card h2 {
+  font-size: 18px;
+  margin-bottom: 7px;
+}
+
+.nav-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+  
 .nav-icon {
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
   display: grid;
   place-items: center;
   border-radius: 13px;
   background: linear-gradient(135deg, #792cff44, #245cff44);
   color: #b78aff;
-  margin-bottom: 25px;
+  margin-bottom: 0;
 }
+
 
 .nav-card h2 {
   font-size: 18px;
