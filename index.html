@@ -281,21 +281,24 @@ footer {
 }
 
 /* Large side icon */
+/* Large side icon with no box or outline */
 .pack > img {
-  width: 120px;
-  height: 120px;
+  width: 360px;
+  height: 360px;
+  max-width: 100%;
   object-fit: contain;
   flex-shrink: 0;
-  padding: 12px;
-  border-radius: 14px;
-  background: rgba(56, 189, 248, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
 }
 
 .pack.premium > img {
-  background: rgba(217, 70, 239, 0.15);
-  border-color: rgba(217, 70, 239, 0.45);
+  background: transparent;
+  border: none;
 }
+
 
 .pack-content {
   display: flex;
