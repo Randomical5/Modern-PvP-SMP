@@ -263,16 +263,7 @@ footer {
 }
 
 /* Horizontal card: big icon on the left, text stacked on the right */
-.pack {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  padding: 28px;
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  border-radius: 16px;
-  background: linear-gradient(145deg, #0d1d2e, #0e111b);
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
+
 
 .pack.premium {
   border: 1px solid rgba(217, 70, 239, 0.55);
@@ -282,9 +273,20 @@ footer {
 
 /* Large side icon */
 /* Large side icon with no box or outline */
+.pack {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 22px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #0d1d2e, #0e111b);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
 .pack > img {
-  width: 360px;
-  height: 360px;
+  width: 150px;
+  height: 150px;
   max-width: 100%;
   object-fit: contain;
   flex-shrink: 0;
@@ -293,6 +295,7 @@ footer {
   border-radius: 0;
   background: transparent;
 }
+
 
 .pack.premium > img {
   background: transparent;
